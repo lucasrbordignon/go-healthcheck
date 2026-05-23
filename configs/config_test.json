@@ -1,0 +1,50 @@
+{
+  "check_interval": "10s",
+  "alert_cooldown": "10m",
+  "timeout":        "8s",
+  "max_latency_ms": 3000,
+  "min_uptime_percent": 95.0,
+  "metrics_window": "60m",
+  "database_path":  "./data/test.db",
+
+  "discord": {
+    "webhook_url":    "",
+    "username":       "Health Checker",
+    "mention_role_id": ""
+  },
+
+  "services": [
+    {
+      "name":            "Google",
+      "type":            "frontend",
+      "url":             "https://www.google.com",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  3000
+    },
+    {
+      "name":            "GitHub API",
+      "type":            "api",
+      "url":             "https://api.github.com",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  2000
+    },
+    {
+      "name":            "HTTPBin 200",
+      "type":            "backend",
+      "url":             "https://httpbin.org/status/200",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  3000
+    },
+    {
+      "name":            "HTTPBin 500 (falha esperada)",
+      "type":            "backend",
+      "url":             "https://httpbin.org/status/500",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  3000
+    }
+  ]
+}

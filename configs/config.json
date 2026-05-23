@@ -1,0 +1,29 @@
+{
+  "_comentario": "Health Checker — configuração principal",
+
+  "check_interval": "30s",
+  "alert_cooldown": "10m",
+  "timeout":        "10s",
+  "max_latency_ms": 2000,
+  "min_uptime_percent": 95.0,
+  "metrics_window": "60m",
+  "database_path":  "./data/healthcheck.db",
+
+  "discord": {
+    "webhook_url":    "https://discord.com/api/webhooks/SEU_ID/SEU_TOKEN",
+    "username":       "Health Checker",
+    "mention_role_id": ""
+  },
+
+  "services": [
+    {
+      "name":            "Site Pagana",
+      "type":            "frontend",
+      "url":             "https://pagana.com.br/",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  1500,
+      "tags":            ["producao", "critico"]
+    }
+  ]
+}

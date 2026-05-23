@@ -1,0 +1,52 @@
+{
+  "check_interval": "5s",
+  "alert_cooldown": "1m",
+  "timeout":        "3s",
+  "max_latency_ms": 1000,
+  "min_uptime_percent": 95.0,
+  "metrics_window": "60m",
+  "database_path":  "./data/local.db",
+
+  "discord": {
+    "webhook_url":    "",
+    "username":       "Health Checker",
+    "mention_role_id": ""
+  },
+
+  "services": [
+    {
+      "name":            "Frontend",
+      "type":            "frontend",
+      "url":             "http://localhost:18080/",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  500,
+      "body_contains":   "Frontend OK"
+    },
+    {
+      "name":            "API Health",
+      "type":            "backend",
+      "url":             "http://localhost:18080/health",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  500,
+      "body_contains":   "\"status\":\"ok\""
+    },
+    {
+      "name":            "API Lenta",
+      "type":            "backend",
+      "url":             "http://localhost:18080/slow",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  500
+    },
+    {
+      "name":            "Serviço Fora do Ar",
+      "type":            "backend",
+      "url":             "http://localhost:18080/down",
+      "method":          "GET",
+      "expected_status": 200,
+      "max_latency_ms":  500
+    }
+  ]
+}

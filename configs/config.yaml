@@ -1,0 +1,78 @@
+# ─────────────────────────────────────────
+#  Health Checker — configuração principal
+# ─────────────────────────────────────────
+
+# Intervalo entre cada rodada de checks (ex: 30s, 1m, 5m)
+check_interval: 30s
+
+# Após disparar um alerta, espera esse tempo antes de alertar de novo
+# para o mesmo serviço (anti-spam no Discord)
+alert_cooldown: 10m
+
+# Timeout máximo de cada requisição HTTP
+timeout: 10s
+
+# Latência máxima global (ms). Serviços podem sobrescrever individualmente.
+max_latency_ms: 2000
+
+# Uptime mínimo aceitável (%). Abaixo disso dispara alerta crítico.
+min_uptime_percent: 95.0
+
+# Janela de tempo para calcular métricas (p50/p95/p99/uptime)
+metrics_window: 60m
+
+# Caminho do arquivo SQLite
+database_path: ./data/healthcheck.db
+
+# ── Discord ───────────────────────────────
+discord:
+  # Cole aqui a URL do seu webhook do Discord
+  # Crie em: Canal > Configurações > Integrações > Webhooks
+  webhook_url: "https://discord.com/api/webhooks/SEU_ID/SEU_TOKEN"
+
+  # Nome que aparece como remetente no Discord
+  username: "Health Checker"
+
+  # ID da role a ser mencionada nos alertas (ex: "123456789")
+  # Deixe vazio para não mencionar ninguém
+  mention_role_id: ""
+
+# ── Serviços monitorados ──────────────────
+services:
+
+  - name: "Frontend"
+    type: frontend          # frontend | backend | api | database
+    url: "https://meusite.com.br"
+    method: GET
+    expected_status: 200
+    max_latency_ms: 1500    # sobrescreve o global para este serviço
+    # body_contains: "<!DOCTYPE html>"  # opcional: valida conteúdo da resposta
+    tags: ["producao", "critico"]
+
+  - name: "API de Pagamentos"
+    type: backend
+    url: "https://api.meusite.com.br/health"
+    method: GET
+    expected_status: 200
+    max_latency_ms: 800
+    headers:
+      Authorization: "Bearer SEU_TOKEN_AQUI"
+      X-Internal-Check: "true"
+    body_contains: '"status":"ok"'
+    tags: ["producao", "critico", "pagamentos"]
+
+  - name: "API de Usuários"
+    type: backend
+    url: "https://api.meusite.com.br/users/health"
+    method: GET
+    expected_status: 200
+    max_latency_ms: 1000
+    tags: ["producao"]
+
+  - name: "Admin Panel"
+    type: frontend
+    url: "https://admin.meusite.com.br"
+    method: GET
+    expected_status: 200
+    max_latency_ms: 2000
+    tags: ["interno"]
